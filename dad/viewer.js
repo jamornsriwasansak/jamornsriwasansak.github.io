@@ -1,5 +1,7 @@
 'use strict';
 
+const scanRoot = new URL('./scans/', document.currentScript.src);
+
 const series = [
   { key: 'ax_body', label: 'แกนนอน (เนื้อเยื่อ)', count: 122 },
   { key: 'ax_lung', label: 'แกนนอน (ปอด)', count: 122 },
@@ -74,7 +76,7 @@ async function preload() {
       const { stack, index } = missing[next++];
       try {
         const name = String(index).padStart(3, '0') + '.jpg';
-        const reply = await fetch('./scans/' + stack.key + '/' + name);
+        const reply = await fetch(new URL(stack.key + '/' + name, scanRoot));
         if (!reply.ok) throw new Error('HTTP ' + reply.status);
         const jpeg = await reply.blob();
         if (!jpeg.size) throw new Error('Empty scan slice');
