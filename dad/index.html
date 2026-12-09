@@ -1,4 +1,197 @@
-Warning: truncated output (original token count: 4590659)
-... 17314057 bytes omitted ...
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT Chest 8 ธ.ค. 2026</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #111; color: #ddd; font: 15px/1.5 system-ui, sans-serif; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); height: 100vh; height: 100dvh; }
+.viewer { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 8px; min-width: 0; min-height: 0; padding: 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+button { min-height: 44px; padding: 6px 10px; border: 1px solid #555; border-radius: 6px; background: #242424; color: #eee; font: inherit; cursor: pointer; touch-action: manipulation; }
+button[aria-pressed="true"] { background: #235bbf; border-color: #6395ff; }
+.frame { position: relative; display: grid; place-items: center; overflow: hidden; background: #080808; touch-action: pinch-zoom; cursor: ns-resize; }
+.frame img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; user-select: none; }
+.status { position: absolute; inset: auto 8px 8px; width: fit-content; max-width: calc(100% - 16px); margin: auto; padding: 4px 8px; background: #111d; border-radius: 4px; pointer-events: none; }
+.status:empty { display: none; }
+.controls { display: flex; align-items: center; gap: 5px; }
+.controls button { min-width: 44px; }
+.controls input { flex: 1; width: 0; min-width: 0; margin: 0; height: 44px; accent-color: #6395ff; }
+.counter { min-width: 9ch; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hint { margin: 0; color: #aaa; font-size: 13px; }
+.report { overflow: auto; min-height: 0; padding: 14px; background: #1a1a1a; border-inline-start: 1px solid #333; }
+.report .hint { margin-top: 10px; }
+h3 { margin: 10px 0 5px; color: #fff; }
+.imp { padding: 6px 10px; border-inline-start: 3px solid #d9534f; background: #2a1f1f; }
+@media (max-width: 760px) {
+  .layout { display: block; height: auto; }
+  .viewer { height: 76vh; height: 76svh; min-height: 310px; padding: 8px; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs button { padding-inline: 4px; font-size: 14px; }
+  .report { overflow: visible; border-inline-start: 0; border-top: 1px solid #333; }
+}
+@media (max-height: 500px) and (max-width: 950px) {
+  .layout { display: block; height: auto; }
+  .viewer { height: 100vh; height: 100svh; min-height: 260px; }
+  .tabs { display: flex; }
+  .report { overflow: visible; border-inline-start: 0; border-top: 1px solid #333; }
+}
+</style>
+</head>
+<body>
+<main class="layout">
+  <section class="viewer" aria-label="ภาพ CT">
+    <nav class="tabs" aria-label="ชุดภาพ"></nav>
+    <div class="frame"><img alt="ภาพตัดขวาง CT" draggable="false"><span class="status" role="status"></span></div>
+    <div class="controls">
+      <button id="previous" aria-label="ภาพก่อนหน้า">‹</button>
+      <input id="slice" type="range" min="0" aria-label="เลือกภาพ">
+      <button id="next" aria-label="ภาพถัดไป">›</button>
+      <button id="play" aria-label="เล่นภาพต่อเนื่อง" aria-pressed="false">▶</button>
+      <span class="counter"></span>
+    </div>
+    <p class="hint">ปัดขึ้นหรือลงบนภาพ หรือลากแถบเลื่อนเพื่อเปลี่ยนภาพ</p>
+  </section>
+  <aside class="report">
+<h3>CT Chest (ฉีดสี) · 8 ธ.ค. 2026</h3>
+<div>ผู้ป่วย: นายจรูญ ศรีวสันต์ศักดิ์ · HN 590139254</div>
+<div>รายงานโดย Apichat, M.D. (สถานะ P = เบื้องต้น)</div>
+<h3>สรุปผลแพทย์ (แปลไทย)</h3>
+<div class="imp">
+• ก้อนที่ช่องอกด้านหน้า ขนาดประมาณ 15.1×9.1 ซม. ลามไปบริเวณหน้าหลอดเลือดใหญ่ และล้อมหลอดเลือดแดง brachiocephalic สงสัยเนื้องอกต่อมไทมัส (thymoma) แยกจากมะเร็งต่อมน้ำเหลือง (lymphoma) ต้องยืนยันด้วยการตัดชิ้นเนื้อ<br>
+• จุดในปอดทั้งสองข้างหลายจุด ใหญ่สุด 0.9 ซม. แพทย์ระบุว่าเป็นการกระจายมาที่ปอด<br>
+• ถุงลมโป่งพองเล็กน้อย · น้ำในเยื่อหุ้มหัวใจเล็กน้อย · กระดูกสันหลังส่วนอกโก่ง
+</div>
+<h3>ดูตรงไหน</h3>
+<div>• แท็บ <b>แกนนอน (เนื้อเยื่อ)</b>: ก้อนสีเทาขนาดใหญ่อยู่ด้านหน้าหัวใจ ใต้กระดูกหน้าอก<br>
+• แท็บ <b>แกนนอน (ปอด)</b>: จุดขาวเล็ก ๆ ในเนื้อปอดสีดำ<br>
+• แท็บ <b>ด้านข้าง</b>: เห็นก้อนอยู่หน้าหัวใจชัด</div>
+<h3>Original report (English)</h3>
+<div style="color:#aaa;font-size:12.5px">IMPRESSION: Heterogeneous enhancing mass occupying in anterior mediastinum extends to prevascular area and encasing brachiocephalic trunk suspicious for thymoma (DDx: lymphoma), please correlate with tissue diagnosis. Multiple lung metastasis scattering in both lungs. Minimal centrilobular emphysema of both lungs. Minimal pericardial effusion. Thoracic kyphosis.</div>
+<div class="hint">ไฟล์นี้ทำขึ้นเพื่อดูภาพเบื้องต้นเท่านั้น การแปลผลให้ยึดตามแพทย์</div>
+</aside>
+</main>
+<script>
+const counts = {"ax_body":122,"ax_lung":122,"cor":87,"sag":120};
+const series = [
+  ['ax_body', 'แกนนอน (เนื้อเยื่อ)'],
+  ['ax_lung', 'แกนนอน (ปอด)'],
+  ['cor', 'หน้า-หลัง (Coronal)'],
+  ['sag', 'ด้านข้าง (Sagittal)'],
+];
+const indices = Object.fromEntries(series.map(([key]) => [key, Math.floor(counts[key] / 2)]));
+const tabs = document.querySelector('.tabs');
+const frame = document.querySelector('.frame');
+const image = frame.querySelector('img');
+const status = frame.querySelector('.status');
+const slider = document.querySelector('#slice');
+const counter = document.querySelector('.counter');
+const play = document.querySelector('#play');
+let active = series[0][0];
+let pending;
+let imageUrl;
+let playback;
+let playing = false;
+let gesture;
 
-<!…262151 tokens truncated…l>
+function setPlaying(value) {
+  playing = value;
+  clearTimeout(playback);
+  play.setAttribute('aria-pressed', String(value));
+  play.setAttribute('aria-label', value ? 'หยุดเล่นภาพ' : 'เล่นภาพต่อเนื่อง');
+  play.textContent = value ? '⏸' : '▶';
+}
+
+async function show() {
+  clearTimeout(playback);
+  pending?.abort();
+  const request = new AbortController();
+  pending = request;
+  const index = indices[active];
+  slider.max = counts[active] - 1;
+  slider.value = index;
+  counter.textContent = (index + 1) + ' / ' + counts[active];
+  for (const button of tabs.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.series === active));
+  }
+  image.style.visibility = 'hidden';
+  status.textContent = 'กำลังโหลดภาพ…';
+  try {
+    const filename = String(index).padStart(3, '0') + '.jpg';
+    const response = await fetch('./scans/' + active + '/' + filename, { signal: request.signal });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const slice = await response.blob();
+    if (request.signal.aborted) return;
+    const nextUrl = URL.createObjectURL(slice);
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    imageUrl = nextUrl;
+    image.src = imageUrl;
+    await image.decode();
+    if (request.signal.aborted) return;
+    image.style.visibility = 'visible';
+    status.textContent = '';
+    if (playing) {
+      playback = setTimeout(() => {
+        indices[active] = (indices[active] + 1) % counts[active];
+        show();
+      }, 140);
+    }
+  } catch (error) {
+    if (request.signal.aborted) return;
+    status.textContent = 'โหลดภาพไม่สำเร็จ เลือกแท็บหรือภาพอีกครั้งเพื่อลองใหม่';
+    setPlaying(false);
+  }
+}
+
+function step(amount) {
+  indices[active] = Math.max(0, Math.min(counts[active] - 1, indices[active] + amount));
+  show();
+}
+
+for (const [key, label] of series) {
+  const button = document.createElement('button');
+  button.dataset.series = key;
+  button.textContent = label;
+  button.onclick = () => { active = key; show(); };
+  tabs.appendChild(button);
+}
+slider.oninput = () => { indices[active] = Number(slider.value); show(); };
+document.querySelector('#previous').onclick = () => step(-1);
+document.querySelector('#next').onclick = () => step(1);
+play.onclick = () => {
+  setPlaying(!playing);
+  if (playing) show();
+};
+frame.addEventListener('wheel', event => {
+  if (!event.deltaY || event.ctrlKey) return;
+  event.preventDefault();
+  step(Math.sign(event.deltaY));
+}, { passive: false });
+document.addEventListener('keydown', event => {
+  if (event.target === slider || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(event.key)) {
+    event.preventDefault();
+    step(['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : -1);
+  }
+});
+frame.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  gesture = { id: event.pointerId, y: event.clientY };
+  frame.setPointerCapture(event.pointerId);
+});
+frame.addEventListener('pointermove', event => {
+  if (gesture?.id !== event.pointerId) return;
+  const stepSize = event.pointerType === 'mouse' ? 8 : 18;
+  const steps = Math.trunc((gesture.y - event.clientY) / stepSize);
+  if (steps) {
+    gesture.y -= steps * stepSize;
+    step(steps);
+  }
+});
+frame.addEventListener('lostpointercapture', () => { gesture = undefined; });
+show();
+</script>
+</body>
+</html>
