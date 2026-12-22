@@ -199,7 +199,7 @@ h3 { margin-top: 8px; font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.4; }
 <header class="topbar">
   <div class="shell">
     <span class="brand"><span class="brand-mark" aria-hidden="true">+</span> บันทึกสุขภาพของพ่อ</span>
-    <a href="#ct-files">เอกสารการตรวจ</a>
+    <a href="./visit-records.html">เอกสารการตรวจ</a>
   </div>
 </header>
 
@@ -214,34 +214,55 @@ h3 { margin-top: 8px; font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.4; }
     <div class="flow">
       <ul class="events" role="list">
         <li>
-          <article class="event" aria-labelledby="ct-title">
+          <article class="event" aria-labelledby="xray-title">
             <div class="event-meta">
-              <span class="event-kind">การตรวจ</span>
-              <time datetime="2026-12-08">8 ธ.ค. 2026</time>
+              <span class="event-kind">เอกซเรย์ทรวงอก</span>
+              <time datetime="2025-04-28">28 เม.ย. 2025</time>
             </div>
-            <h3 id="ct-title">CT ทรวงอกแบบฉีดสี</h3>
-            <p>ภาพถ่ายและรายงานผลเบื้องต้น</p>
-
-            <div class="attachments" id="ct-files" tabindex="-1">
+            <h3 id="xray-title">พบเงาคล้ายก้อนครั้งแรก</h3>
+            <p>เอกซเรย์ที่โรงพยาบาลเปาโล สมุทรปราการ พบเงาใหม่คล้ายก้อนขนาด 7 × 2.9 ซม. บริเวณขั้วปอดขวาเมื่อเทียบกับภาพปี 2017</p>
+            <div class="attachments">
               <h4>เอกสารแนบ</h4>
               <ul role="list">
-                <li><a href="./ctscan/">เปิดดูภาพ CT</a></li>
-                <li><a href="./report.html">อ่านรายงาน CT</a></li>
+                <li><a href="./visit-records.html#xray-2025">รายงานเอกซเรย์ 28 เม.ย. 2025</a></li>
               </ul>
             </div>
           </article>
 
-          <!-- Nest new appointments or tasks here when they depend on this event. -->
           <ul class="events children" role="list">
             <li>
-              <article class="event event--followup" aria-labelledby="followup-title">
+              <article class="event" aria-labelledby="ct-title">
                 <div class="event-meta">
-                  <span class="event-kind">ขั้นตอนติดตาม</span>
-                  <span class="event-status">ยังไม่มีข้อมูลนัดหมาย</span>
+                  <span class="event-kind">CT ทรวงอกและผลเลือด</span>
+                  <time datetime="2026-12-08">8 ธ.ค. 2026</time>
                 </div>
-                <h3 id="followup-title">ยืนยันผลด้วยการตรวจชิ้นเนื้อ</h3>
-                <p>ขั้นตอนที่แนะนำในรายงาน CT</p>
+                <h3 id="ct-title">พบก้อนในช่องอกด้านหน้า</h3>
+                <p><strong>เหตุที่ไปพบแพทย์</strong> พ่อเจ็บหน้าอกตอนกลางคืนจนทนไม่ไหว จึงตัดสินใจไปพบแพทย์</p>
+                <p>CT ที่โรงพยาบาลสมุทรปราการพบก้อนขนาด 15.1 × 9.1 ซม. ในช่องอกด้านหน้า รายงานเบื้องต้นสงสัยเนื้องอกต่อมไทมัส (thymoma) โดยมีมะเร็งต่อมน้ำเหลืองเป็นอีกความเป็นไปได้</p>
+                <div class="attachments" id="ct-files">
+                  <h4>เอกสารแนบ</h4>
+                  <ul role="list">
+                    <li><a href="./visit-records.html#blood">ผลเลือด CBC และเคมีคลินิก</a></li>
+                    <li><a href="./visit-records.html#ct-findings">รายละเอียดผล CT Chest</a></li>
+                    <li><a href="./ctscan/">เปิดดูภาพ CT</a></li>
+                    <li><a href="./visit-records.html#ct-impression">สรุปผล CT (Impression)</a></li>
+                    <li><a href="./visit-records.html#xray-2026">เอกซเรย์ทรวงอกวันเดียวกัน</a></li>
+                  </ul>
+                </div>
               </article>
+
+              <ul class="events children" role="list">
+                <li>
+                  <article class="event event--followup" aria-labelledby="followup-title">
+                    <div class="event-meta">
+                      <span class="event-kind">ขั้นตอนติดตาม</span>
+                      <span class="event-status">ยังไม่มีข้อมูลนัดหมาย</span>
+                    </div>
+                    <h3 id="followup-title">ยืนยันผลด้วยการตรวจชิ้นเนื้อ</h3>
+                    <p>ขั้นตอนที่แนะนำในรายงาน CT</p>
+                  </article>
+                </li>
+              </ul>
             </li>
           </ul>
         </li>
