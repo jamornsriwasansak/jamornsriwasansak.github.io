@@ -93,16 +93,16 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
 .event p { margin-top: 9px; color: var(--muted); font-size: .9375rem; }
 .event p strong { display: block; margin-bottom: 2px; color: var(--ink); }
 
-.references { margin-top: 15px; padding-top: 10px; border-top: 1px solid #e2edf0; }
-.references h4 { margin-bottom: 6px; font-size: .875rem; }
-.references .preview-help { margin: 0 0 6px; font-size: .8rem; }
-.references ul {
+.documents { margin-top: 15px; padding-top: 10px; border-top: 1px solid #e2edf0; }
+.documents h4 { margin-bottom: 6px; font-size: .875rem; }
+.documents .preview-help { margin: 0 0 6px; font-size: .8rem; }
+.documents ul {
   margin: 0;
   padding-inline-start: 1.25em;
   font-size: .9rem;
 }
-.references a { color: revert; text-underline-offset: auto; }
-.references .scan-previews {
+.documents a, .event p a { color: revert; text-underline-offset: auto; }
+.documents .scan-previews {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
@@ -147,7 +147,7 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
 @media (max-width: 480px) {
   .shell { width: calc(100% - 24px); }
   .brand { gap: 7px; font-size: .9rem; }
-  .references .scan-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .documents .scan-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -175,8 +175,8 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
           </div>
           <h3 id="xray-title">First report of a mass-like shadow</h3>
           <p>Compared with the 2017 image, the X-ray at Paolo Hospital Samut Prakan showed a new 7 × 2.9 cm mass-like shadow near the right lung hilum.</p>
-          <div class="references">
-            <h4>References</h4>
+          <div class="documents">
+            <h4>Documents</h4>
             <ul role="list">
               <li><a href="./visit-records.html#xray-2025">28 April X-ray report</a></li>
             </ul>
@@ -193,8 +193,8 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
           <h3 id="ct-title">Mass found in the front of the chest</h3>
           <p><strong>Reason for the visit</strong> Dad decided to see a doctor after his chest pain at night became too severe to bear.</p>
           <p>The chest CT at Samut Prakan Hospital showed a 15.1 × 9.1 cm mass in the anterior mediastinum. The preliminary report suspected thymoma and listed lymphoma as another possibility.</p>
-          <div class="references" id="ct-files">
-            <h4>References</h4>
+          <div class="documents" id="ct-files">
+            <h4>Documents</h4>
             <p class="preview-help">Select a CT preview to download the JPG.</p>
             <ul class="scan-previews" aria-label="Download CT preview slices as JPG images" role="list">
               <li><a href="./scans/ax_body/061.jpg" download="ct-axial-soft-tissue.jpg" aria-label="Download axial soft tissue slice (JPG)"><img src="./scans/ax_body/061.jpg" alt="" loading="lazy"><span>Axial soft tissue</span></a></li>
@@ -208,7 +208,6 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
               <li><a href="./visit-records.html#ct-findings">Chest CT findings</a></li>
               <li><a href="./visit-records.html#ct-impression">CT impression</a></li>
               <li><a href="./visit-records.html#xray-2026">Same-day chest X-ray</a></li>
-              <li><a href="./visit-records.html" download="visit-records.html">Download visit records (HTML)</a></li>
             </ul>
           </div>
         </article>
@@ -221,13 +220,7 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
             <span class="event-status">No appointment recorded</span>
           </div>
           <h3 id="followup-title">Confirm with a tissue diagnosis</h3>
-          <p>Recommended in the CT report.</p>
-          <div class="references">
-            <h4>References</h4>
-            <ul role="list">
-              <li><a href="./visit-records.html#ct-impression">CT report recommendation</a></li>
-            </ul>
-          </div>
+          <p>Recommended in the <a href="./visit-records.html#ct-impression">CT report</a>.</p>
         </article>
       </li>
     </ol>
