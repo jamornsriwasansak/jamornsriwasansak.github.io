@@ -5,181 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://jamorn.me/dad/">
 <title>Dad’s Visit Timeline</title>
-<style>
-:root {
-  color-scheme: light;
-  --ink: #142f40;
-  --muted: #425f6d;
-  --accent: #235b72;
-  --connector: #38738a;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #fff;
-  color: var(--ink);
-  font: 16px/1.55 system-ui, sans-serif;
-}
-a { color: var(--accent); text-underline-offset: .22em; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-
-.shell { width: min(100% - 48px, 1280px); margin-inline: auto; }
-.topbar { border-bottom: 1px solid #d4e4e9; background: #fff; }
-.topbar .shell {
-  display: flex;
-  min-height: 64px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  flex: 0 0 32px;
-  height: 32px;
-  border-radius: 9px;
-  color: #fff;
-  background: #214c63;
-  font-size: 22px;
-  line-height: 1;
-}
-.topbar a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 650; }
-
-main { padding-block: clamp(30px, 5vw, 68px); }
-h1, h3, h4, p { margin: 0; }
-.intro { margin-bottom: clamp(24px, 4vw, 44px); text-align: center; }
-h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing: -.045em; }
-.intro p { margin-top: 10px; color: var(--muted); }
-
-.flow {
-  --gap: 42px;
-  max-width: 800px;
-  margin-inline: auto;
-  padding: 10px;
-}
-.events {
-  display: grid;
-  grid-template-columns: minmax(0, 620px);
-  justify-content: center;
-  gap: var(--gap);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.events > li { position: relative; min-width: 0; }
-.event {
-  position: relative;
-  padding: clamp(16px, 1.85vw, 26px);
-  border: 1px solid #c5dce4;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 3px 8px #163d4f0b;
-}
-.event-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 3px 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e2edf0;
-  font-size: .8125rem;
-}
-.event-kind { color: var(--accent); font-weight: 750; }
-.event-meta time, .event-status { color: var(--muted); }
-.event h3 { margin-top: 13px; font-size: clamp(1.18rem, 2vw, 1.55rem); line-height: 1.25; letter-spacing: -.025em; }
-.event--ct h3 { font-size: clamp(1.4rem, 2.55vw, 1.9rem); }
-.event p { margin-top: 9px; color: var(--muted); font-size: .9375rem; }
-.event p strong { display: block; margin-bottom: 2px; color: var(--ink); }
-
-.documents { margin-top: 15px; padding-top: 10px; border-top: 1px solid #e2edf0; }
-.documents h4 { margin-bottom: 6px; font-size: .875rem; }
-.documents .preview-help { margin: 0 0 6px; font-size: .8rem; }
-.documents ul {
-  margin: 0;
-  padding-inline-start: 1.25em;
-  font-size: .9rem;
-}
-.documents a, .event p a { color: revert; text-underline-offset: auto; }
-.documents .scan-previews {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 0;
-  list-style: none;
-  font-size: .8125rem;
-}
-.scan-previews a { display: block; }
-.scan-previews img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #0b1014; }
-
-/* Connect each card to the next card in timeline order. */
-.connector {
-  position: absolute;
-  z-index: 1;
-  top: 100%;
-  left: calc(50% - 1px);
-  width: 2px;
-  height: var(--gap);
-  background: var(--connector);
-  pointer-events: none;
-}
-.connector::before, .connector > span {
-  position: absolute;
-  left: 50%;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translate(-50%, -50%);
-}
-.connector::before { content: ""; top: 0; width: 8px; height: 8px; }
-.connector > span { top: 100%; display: grid; place-items: center; width: 24px; height: 24px; }
-.connector > span::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-top: 2px solid #fff;
-  border-right: 2px solid #fff;
-  transform: translateY(-1px) rotate(135deg);
-}
-
-.followups {
-  position: relative;
-  display: grid;
-  gap: 16px;
-  padding: 24px 0 0 36px;
-  margin: 0;
-  list-style: none;
-}
-.followups > li { position: relative; min-width: 0; }
-.followups .connector { top: 27px; left: -20px; width: 20px; height: 2px; }
-.followups .connector::before { top: 0; left: 0; }
-.followups .connector > span { top: 50%; left: 100%; }
-.followups .connector > span::before { transform: translateX(-1px) rotate(45deg); }
-.followups > li:first-child::before, .followups > li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: -21px;
-  top: -24px;
-  width: 2px;
-  height: 52px;
-  background: var(--connector);
-}
-.followups > li:not(:last-child)::after { top: 27px; height: calc(100% + 16px); }
-
-@media (max-width: 480px) {
-  .shell { width: calc(100% - 24px); }
-  .brand { gap: 7px; font-size: .9rem; }
-  .documents .scan-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-</style>
+<link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="language.css">
+<script defer src="language.js"></script>
 </head>
 <body>
 <header class="topbar">
   <div class="shell">
     <span class="brand"><span class="brand-mark" aria-hidden="true">+</span> Dad’s Health Record</span>
-    <a href="./visit-records.html">Visit records</a>
+    <div class="page-tools">
+      <a href="./visit-records.html">Visit records</a>
+      <nav class="language-switch" aria-label="Language">
+        <a href="./?lang=en" data-language="en" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="th/?lang=th" data-language="th" hreflang="th" lang="th">ไทย</a>
+      </nav>
+    </div>
   </div>
 </header>
 

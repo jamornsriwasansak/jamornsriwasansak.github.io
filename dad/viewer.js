@@ -2,11 +2,38 @@
 
 const scanRoot = new URL('./scans/', document.currentScript.src);
 
+const isThai = document.documentElement.lang === 'th';
+const captions = isThai ? {
+  softTissue: 'แนวนอน (เนื้อเยื่ออ่อน)',
+  lung: 'แนวนอน (ปอด)',
+  coronal: 'แนวหน้าตัด',
+  sagittal: 'แนวด้านข้าง',
+  preparing: percentage => 'กำลังเตรียมภาพ CT… ' + percentage + '%',
+  downloaded: (completed, total) => 'ดาวน์โหลดได้ ' + completed + ' จาก ' + total + ' ภาพ',
+  firstSliceError: 'เปิดภาพแรกไม่สำเร็จ',
+  sliceError: 'เปิดภาพนี้ไม่สำเร็จ ลองเลือกภาพอื่น',
+  slice: 'ภาพตัดขวาง CT',
+  pause: 'หยุดเล่นภาพ',
+  play: 'เล่นภาพต่อเนื่อง',
+} : {
+  softTissue: 'Axial (soft tissue)',
+  lung: 'Axial (lung)',
+  coronal: 'Coronal',
+  sagittal: 'Sagittal',
+  preparing: percentage => 'Preparing CT images… ' + percentage + '%',
+  downloaded: (completed, total) => 'Downloaded ' + completed + ' of ' + total + ' images',
+  firstSliceError: 'Could not open the first slice',
+  sliceError: 'Could not open this slice. Try another slice.',
+  slice: 'CT slice',
+  pause: 'Pause playback',
+  play: 'Play slices',
+};
+
 const series = [
-  { key: 'ax_body', label: 'Axial (soft tissue)', count: 122 },
-  { key: 'ax_lung', label: 'Axial (lung)', count: 122 },
-  { key: 'cor', label: 'Coronal', count: 87 },
-  { key: 'sag', label: 'Sagittal', count: 120 },
+  { key: 'ax_body', label: captions.softTissue, count: 122 },
+  { key: 'ax_lung', label: captions.lung, count: 122 },
+  { key: 'cor', label: captions.coronal, count: 87 },
+  { key: 'sag', label: captions.sagittal, count: 120 },
 ].map(stack => ({
   ...stack,
   index: Math.floor(stack.count / 2),
@@ -67,7 +94,7 @@ async function preload() {
   progress.max = total;
   function updateProgress() {
     progress.value = completed;
-    downloadStatus.textContent = 'Preparing CT images… ' + Math.round(completed * 100 / total) + '%';
+    downloadStatus.textContent = captions.preparing(Math.round(completed * 100 / total));
   }
   updateProgress();
 
@@ -91,7 +118,7 @@ async function preload() {
   await Promise.all(Array.from({ length: 8 }, downloadSlices));
 
   if (completed !== total) {
-    downloadStatus.textContent = 'Downloaded ' + completed + ' of ' + total + ' images';
+    downloadStatus.textContent = captions.downloaded(completed, total);
     retry.hidden = false;
     return;
   }
@@ -100,7 +127,7 @@ async function preload() {
     paint(await decodeSlice(active, active.index), active, active.index);
   } catch (error) {
     active.slices[active.index] = undefined;
-    downloadStatus.textContent = 'Could not open the first slice';
+    downloadStatus.textContent = captions.firstSliceError;
     retry.hidden = false;
     return;
   }
@@ -128,7 +155,7 @@ function decodeSlice(stack, index) {
     return entry.promise;
   }
   const image = new Image();
-  image.alt = 'CT slice';
+  image.alt = captions.slice;
   image.draggable = false;
   image.decoding = 'async';
   const url = URL.createObjectURL(stack.slices[index]);
@@ -194,7 +221,7 @@ async function render() {
         warmNearby(stack, index);
       } catch (error) {
         if (stack !== active || index !== active.index) continue;
-        alert.textContent = 'Could not open this slice. Try another slice.';
+        alert.textContent = captions.sliceError;
         setPlaying(false);
         console.warn('Scan decode failed', stack.key, index, error);
       }
@@ -223,7 +250,7 @@ function setPlaying(value) {
   playing = value;
   clearTimeout(playback);
   play.setAttribute('aria-pressed', String(value));
-  play.setAttribute('aria-label', value ? 'Pause playback' : 'Play slices');
+  play.setAttribute('aria-label', value ? captions.pause : captions.play);
   play.textContent = value ? '⏸' : '▶';
   if (value && !rendering) schedulePlayback();
 }

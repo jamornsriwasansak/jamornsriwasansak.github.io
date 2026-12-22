@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CT ทรวงอก · 8 ธ.ค. 2569</title>
+<link rel="stylesheet" href="../../scan.css">
+<link rel="stylesheet" href="../../language.css">
+<script defer src="../../language.js"></script>
+<script defer src="../../viewer.js?v=ctscan-bilingual"></script>
+</head>
+<body>
+<main class="viewer" aria-label="ภาพ CT">
+  <header>
+    <h1>CT ทรวงอก</h1>
+    <div class="page-tools">
+      <a class="report-link" href="../report.html">รายงาน CT</a>
+      <nav class="language-switch" aria-label="ภาษา">
+        <a href="../../ctscan/?lang=en" data-language="en" hreflang="en" lang="en">EN</a>
+        <a href="../../th/ctscan/?lang=th" data-language="th" hreflang="th" lang="th" aria-current="page">ไทย</a>
+      </nav>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="ชุดภาพ"></nav>
+  <div class="frame" aria-label="ปัดขึ้นหรือลงเพื่อเปลี่ยนภาพตัดขวาง">
+    <div class="preload">
+      <span id="download-status" role="status">กำลังเตรียมภาพ CT…</span>
+      <progress aria-label="ดาวน์โหลดภาพ CT" value="0"></progress>
+      <button id="retry" hidden>ลองใหม่</button>
+    </div>
+    <div class="alert" role="status"></div>
+  </div>
+  <div class="controls">
+    <button id="previous" aria-label="ภาพก่อนหน้า" disabled>‹</button>
+    <input id="slice" type="range" min="0" aria-label="เลือกภาพตัดขวาง" disabled>
+    <button id="next" aria-label="ภาพถัดไป" disabled>›</button>
+    <button id="play" aria-label="เล่นภาพต่อเนื่อง" aria-pressed="false" disabled>▶</button>
+    <output class="counter" for="slice"></output>
+  </div>
+</main>
+</body>
+</html>

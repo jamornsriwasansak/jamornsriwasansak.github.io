@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chest CT Report</title>
-<style>
-body { margin: 0; background: #111; color: #ddd; font: 16px/1.65 system-ui, sans-serif; }
-main { max-width: 760px; margin: auto; padding: 16px; }
-a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 12px; border: 1px solid #555; border-radius: 6px; background: #242424; color: #eee; text-decoration: none; }
-h3 { margin: 16px 0 6px; color: #fff; }
-.imp { padding: 10px 12px; background: #2a1f1f; border-inline-start: 3px solid #d9534f; }
-.hint { margin-top: 12px; color: #aaa; font-size: 14px; }
-</style>
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="language.css">
+<script defer src="language.js"></script>
 </head>
 <body>
 <main>
-<a href="./ctscan/">‹ Back to CT images</a>
+<div class="page-tools">
+  <a href="./ctscan/">‹ Back to CT images</a>
+  <nav class="language-switch" aria-label="Language">
+    <a href="report.html?lang=en" data-language="en" hreflang="en" lang="en" aria-current="page">EN</a>
+    <a href="th/report.html?lang=th" data-language="th" hreflang="th" lang="th">ไทย</a>
+  </nav>
+</div>
 
 <h3>Contrast-enhanced chest CT · 8 December 2026</h3>
 <div>Preliminary report by Apichat, MD</div>

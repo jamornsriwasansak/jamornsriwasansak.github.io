@@ -4,56 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dad’s Visit Records</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f6f7f3;
-  color: #152c26;
-  font: 16px/1.65 system-ui, sans-serif;
-}
-main { width: min(100% - 28px, 780px); margin-inline: auto; padding-block: 20px 44px; }
-h1 { margin: 12px 0 4px; font-size: clamp(1.8rem, 5vw, 2.5rem); }
-h2, h3 { margin: 0; line-height: 1.4; }
-h2 { font-size: 1.3rem; }
-h3 { font-size: 1.05rem; }
-p, ul { margin-block: 8px 0; }
-li + li { margin-top: 4px; }
-a { color: #185e49; text-underline-offset: .18em; }
-a:focus-visible { outline: 3px solid #185e49; outline-offset: 4px; }
-.back { display: inline-flex; align-items: center; min-height: 44px; }
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  padding: 0;
-  list-style: none;
-  align-items: center;
-}
-nav li { margin: 0; }
-nav a { display: inline-flex; align-items: center; min-height: 44px; }
-section {
-  margin-top: 18px;
-  padding: clamp(13px, 3vw, 24px);
-  border: 1px solid #d7e2d9;
-  border-radius: 14px;
-  background: #fff;
-  scroll-margin-top: 12px;
-}
-section:target { border-color: #658678; }
-.meta { color: #4d635a; font-size: .9rem; }
-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .9375rem; }
-caption { text-align: left; font-weight: 700; }
-th, td { padding: 6px 4px; border-bottom: 1px solid #d7e2d9; text-align: left; }
-th[scope="row"] { font-weight: 550; overflow-wrap: anywhere; }
-td { font-variant-numeric: tabular-nums; }
-.report h3 { margin-top: 14px; }
-.report ul, section > ul { padding-inline-start: 1.3em; }
-</style>
+<link rel="stylesheet" href="records.css">
+<link rel="stylesheet" href="language.css">
+<script defer src="language.js"></script>
 </head>
 <body>
 <main>
-  <a class="back" href="./">‹ Back to the timeline</a>
+  <div class="page-tools">
+    <a class="back" href="./">‹ Back to the timeline</a>
+    <nav class="language-switch" aria-label="Language">
+      <a href="visit-records.html?lang=en" data-language="en" hreflang="en" lang="en" aria-current="page">EN</a>
+      <a href="th/visit-records.html?lang=th" data-language="th" hreflang="th" lang="th">ไทย</a>
+    </nav>
+  </div>
   <h1>Dad’s Visit Records</h1>
   <p class="meta">English transcriptions and summaries of the hospital records and consultation, with patient identifiers omitted.</p>
   <p><a href="./visit-records.html" download="visit-records.html">Download all visit records (HTML)</a></p>
