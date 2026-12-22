@@ -12,7 +12,6 @@
   --muted: #425f6d;
   --accent: #235b72;
   --connector: #38738a;
-  --outline: #6d9ba9;
 }
 * { box-sizing: border-box; }
 body {
@@ -69,14 +68,6 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
   padding: 0;
 }
 .events > li { position: relative; min-width: 0; }
-.events > li::before {
-  content: "";
-  position: absolute;
-  inset: -9px;
-  border: 1px dotted var(--outline);
-  border-radius: 17px;
-  pointer-events: none;
-}
 .event {
   position: relative;
   padding: clamp(16px, 1.85vw, 26px);
@@ -106,58 +97,22 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
 .references h4 { margin-bottom: 6px; font-size: .875rem; }
 .references .preview-help { margin: 0 0 6px; font-size: .8rem; }
 .references ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-  gap: 6px;
   margin: 0;
+  padding-inline-start: 1.25em;
+  font-size: .9rem;
+}
+.references a { color: revert; text-underline-offset: auto; }
+.references .scan-previews {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
   padding: 0;
   list-style: none;
+  font-size: .8125rem;
 }
-.reference-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
-  padding: 7px 10px;
-  border: 1px solid #cee3eb;
-  border-radius: 7px;
-  background: #eff8fb;
-  font-size: .825rem;
-  font-weight: 650;
-  line-height: 1.35;
-  text-decoration: none;
-}
-.reference-link::after {
-  content: "";
-  flex: 0 0 6px;
-  height: 6px;
-  border-top: 1.5px solid;
-  border-right: 1.5px solid;
-  transform: rotate(45deg);
-}
-.reference-link[download]::after { transform: rotate(135deg); }
-.reference-link:hover { background: #e0f1f7; text-decoration: underline; }
-.references .scan-previews {
-  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
-  margin-bottom: 8px;
-}
-.scan-previews a {
-  display: grid;
-  height: 100%;
-  grid-template-rows: auto 1fr;
-  overflow: hidden;
-  border: 1px solid #cee3eb;
-  border-radius: 7px;
-  background: #eff8fb;
-  font-size: .73rem;
-  font-weight: 650;
-  line-height: 1.25;
-  text-decoration: none;
-}
-.scan-previews a:hover { background: #e0f1f7; text-decoration: underline; }
+.scan-previews a { display: block; }
 .scan-previews img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #0b1014; }
-.scan-previews span { padding: 6px 5px; }
 
 /* Connect each card to the next card in timeline order. */
 .connector {
@@ -223,7 +178,7 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
           <div class="references">
             <h4>References</h4>
             <ul role="list">
-              <li><a class="reference-link" href="./visit-records.html#xray-2025">28 April X-ray report</a></li>
+              <li><a href="./visit-records.html#xray-2025">28 April X-ray report</a></li>
             </ul>
           </div>
         </article>
@@ -248,12 +203,12 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
               <li><a href="./scans/sag/060.jpg" download="ct-sagittal.jpg" aria-label="Download sagittal slice (JPG)"><img src="./scans/sag/060.jpg" alt="" loading="lazy"><span>Sagittal</span></a></li>
             </ul>
             <ul role="list">
-              <li><a class="reference-link" href="./ctscan/">View all CT images</a></li>
-              <li><a class="reference-link" href="./visit-records.html#blood">Blood results (CBC and chemistry)</a></li>
-              <li><a class="reference-link" href="./visit-records.html#ct-findings">Chest CT findings</a></li>
-              <li><a class="reference-link" href="./visit-records.html#ct-impression">CT impression</a></li>
-              <li><a class="reference-link" href="./visit-records.html#xray-2026">Same-day chest X-ray</a></li>
-              <li><a class="reference-link" href="./visit-records.html" download="visit-records.html">Download visit records (HTML)</a></li>
+              <li><a href="./ctscan/">View all CT images</a></li>
+              <li><a href="./visit-records.html#blood">Blood results (CBC and chemistry)</a></li>
+              <li><a href="./visit-records.html#ct-findings">Chest CT findings</a></li>
+              <li><a href="./visit-records.html#ct-impression">CT impression</a></li>
+              <li><a href="./visit-records.html#xray-2026">Same-day chest X-ray</a></li>
+              <li><a href="./visit-records.html" download="visit-records.html">Download visit records (HTML)</a></li>
             </ul>
           </div>
         </article>
@@ -270,7 +225,7 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
           <div class="references">
             <h4>References</h4>
             <ul role="list">
-              <li><a class="reference-link" href="./visit-records.html#ct-impression">CT report recommendation</a></li>
+              <li><a href="./visit-records.html#ct-impression">CT report recommendation</a></li>
             </ul>
           </div>
         </article>
