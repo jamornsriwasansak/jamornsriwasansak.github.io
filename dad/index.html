@@ -144,6 +144,30 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
   transform: translateY(-1px) rotate(135deg);
 }
 
+.followups {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 24px 0 0 36px;
+  margin: 0;
+  list-style: none;
+}
+.followups > li { position: relative; min-width: 0; }
+.followups .connector { top: 27px; left: -20px; width: 20px; height: 2px; }
+.followups .connector::before { top: 0; left: 0; }
+.followups .connector > span { top: 50%; left: 100%; }
+.followups .connector > span::before { transform: translateX(-1px) rotate(45deg); }
+.followups > li:first-child::before, .followups > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: -24px;
+  width: 2px;
+  height: 52px;
+  background: var(--connector);
+}
+.followups > li:not(:last-child)::after { top: 27px; height: calc(100% + 16px); }
+
 @media (max-width: 480px) {
   .shell { width: calc(100% - 24px); }
   .brand { gap: 7px; font-size: .9rem; }
@@ -214,14 +238,95 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
         <span class="connector" aria-hidden="true"><span></span></span>
       </li>
       <li>
-        <article class="event event--followup" aria-labelledby="followup-title">
+        <article class="event" aria-labelledby="biopsy-title">
           <div class="event-meta">
-            <span class="event-kind">Follow-up</span>
-            <span class="event-status">No appointment recorded</span>
+            <span class="event-kind">Tissue sampling</span>
+            <time datetime="2026-12-15">15 December 2026</time>
           </div>
-          <h3 id="followup-title">Confirm with a tissue diagnosis</h3>
-          <p>Recommended in the <a href="./visit-records.html#ct-impression">CT report</a>.</p>
+          <h3 id="biopsy-title">Biopsy visit at Chulalongkorn</h3>
+          <p>Dad went to King Chulalongkorn Memorial Hospital for tissue sampling after the <a href="./visit-records.html#ct-impression">CT report</a> recommended it. The <a href="./visit-records.html#pathology">pathology report</a> records a core biopsy of the anterior mediastinal mass and lists 15 December as the date the specimen was received.</p>
         </article>
+        <span class="connector" aria-hidden="true"><span></span></span>
+      </li>
+      <li>
+        <article class="event" aria-labelledby="pathology-result-title">
+          <div class="event-meta">
+            <span class="event-kind">Pathology</span>
+            <time datetime="2026-12-17">17 December 2026</time>
+          </div>
+          <h3 id="pathology-result-title">Biopsy report approved</h3>
+          <p>Pathology described a low-grade epithelial neoplasm. It listed carcinoid, type B3 thymoma, and thymic carcinoma as possibilities and advised immunohistochemistry (IHC).</p>
+          <div class="documents">
+            <h4>Documents</h4>
+            <ul role="list">
+              <li><a href="./visit-records.html#pathology">Core biopsy pathology report</a></li>
+            </ul>
+          </div>
+        </article>
+        <span class="connector" aria-hidden="true"><span></span></span>
+      </li>
+      <li>
+        <article class="event" aria-labelledby="chula-review-title">
+          <div class="event-meta">
+            <span class="event-kind">Consultation</span>
+            <time datetime="2026-12-21">21 December 2026</time>
+          </div>
+          <h3 id="chula-review-title">Review at Chulalongkorn</h3>
+          <p>The doctor recommended a cardiothoracic surgery consultation to assess whether the mass could be removed. The <a href="./visit-records.html#consultation-transcript">consultation transcript</a> also describes a plan for lung function testing and additional tissue staining.</p>
+          <div class="documents">
+            <h4>Documents</h4>
+            <ul role="list">
+              <li><a href="./visit-records.html#medical-certificate">21 December medical certificate</a></li>
+            </ul>
+          </div>
+        </article>
+        <ul class="followups" aria-label="Follow-up from the 21 December consultation" role="list">
+          <li>
+            <span class="connector" aria-hidden="true"><span></span></span>
+            <article class="event" aria-labelledby="ihc-title">
+              <div class="event-meta">
+                <span class="event-kind">Follow-up test</span>
+                <span class="event-status">No result in the supplied records</span>
+              </div>
+              <h3 id="ihc-title">Additional tissue staining</h3>
+              <p>The <a href="./visit-records.html#pathology">pathology report</a> advised IHC. The doctor requested additional staining by the end of the <a href="./visit-records.html#consultation-transcript">consultation</a> to help identify the tumor type before the surgical review.</p>
+            </article>
+          </li>
+          <li>
+            <span class="connector" aria-hidden="true"><span></span></span>
+            <article class="event" aria-labelledby="lung-test-title">
+              <div class="event-meta">
+                <span class="event-kind">Appointment</span>
+                <time datetime="2027-01-08T09:30+07:00">8 January 2027 · 9:30 am</time>
+              </div>
+              <h3 id="lung-test-title">Lung function testing</h3>
+              <p>Pulmonary Function Testing Clinic, Chakri Thosaman Building, 13th floor. The slip lists lung volumes, DLCO, bronchodilator testing, and a six-minute walk test.</p>
+              <div class="documents">
+                <h4>Documents</h4>
+                <ul role="list">
+                  <li><a href="./visit-records.html#lung-function-appointment">Lung function appointment and preparation slip</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li>
+            <span class="connector" aria-hidden="true"><span></span></span>
+            <article class="event" aria-labelledby="surgery-visit-title">
+              <div class="event-meta">
+                <span class="event-kind">Appointment</span>
+                <time datetime="2027-01-12T11:00+07:00">12 January 2027 · 11 am–noon</time>
+              </div>
+              <h3 id="surgery-visit-title">Cardiothoracic surgery consultation</h3>
+              <p>Chakri Thosaman Building, 6th floor. Check-in is 10–11 am. The appointment is to assess surgery.</p>
+              <div class="documents">
+                <h4>Documents</h4>
+                <ul role="list">
+                  <li><a href="./visit-records.html#surgery-appointment">Cardiothoracic surgery appointment slip</a></li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ul>
       </li>
     </ol>
   </section>
