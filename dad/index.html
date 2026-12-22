@@ -3,9 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=./ctscan/">
-<link rel="canonical" href="https://jamorn.me/dad/ctscan/">
-<title>CT Chest</title>
+<link rel="canonical" href="https://jamorn.me/dad/">
+<title>บันทึกการตรวจของพ่อ</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f7f3;
+  --ink: #152c26;
+  --muted: #4d635a;
+  --green: #185e49;
+  --line: #d7e2d9;
+  --arrow: #658678;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 system-ui, "Leelawadee UI", sans-serif;
+}
+a { color: var(--green); }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+
+.shell { width: min(100% - 40px, 936px); margin-inline: auto; }
+.topbar { border-bottom: 1px solid var(--line); background: #fff; }
+.topbar .shell {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--green);
+  font-size: 23px;
+  line-height: 1;
+}
+.topbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 650;
+  text-underline-offset: .24em;
+}
+
+main { padding-block: clamp(28px, 5vw, 60px) 44px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.25; letter-spacing: -.025em; }
+.intro p { margin-top: 10px; color: var(--muted); }
+h2 { margin-block: 30px 12px; font-size: 1.125rem; }
+
+.flow {
+  padding: 30px 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background-color: #edf3ed;
+  background-image: radial-gradient(#c7d8cc 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.events { list-style: none; margin: 0; padding: 0; }
+.events > li { position: relative; min-width: 0; }
+.event {
+  position: relative;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 22px 24px;
+  border: 1px solid #cbdcd2;
+  border-top: 4px solid var(--green);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 10px #1a3c2210;
+}
+.event--followup { border-top-color: #a87434; }
+.event-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.event-kind {
+  border-radius: 6px;
+  padding: 2px 9px;
+  background: #e7f2eb;
+  color: var(--green);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.event--followup .event-kind { background: #f8eddb; color: #744713; }
+.event-meta time, .event-status { color: var(--muted); font-size: .875rem; }
+h3 { margin-top: 8px; font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.4; }
+.event p { margin-top: 4px; color: var(--muted); }
+
+.attachments { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.attachments h4 { margin: 0 0 7px; font-size: .875rem; }
+.attachments ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.attachments a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid #d2e2d8;
+  border-radius: 8px;
+  background: #f4f9f5;
+  font-weight: 650;
+  text-decoration: none;
+}
+.attachments a::after {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
+}
+.attachments a:hover { background: #e6f1e9; text-decoration: underline; }
+
+.children {
+  position: relative;
+  display: flex;
+  margin-inline: -8px;
+  padding-top: 20px;
+}
+.children > li { flex: 1; padding: 27px 8px 0; }
+/* A shared junction connects a parent to every direct child. */
+.children::before, .children > li::before, .children > li::after, .children > li > .event::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.children::before, .children > li::after {
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 20px;
+  background: var(--arrow);
+}
+.children > li::before { top: 0; inset-inline: 0; border-top: 2px solid var(--arrow); }
+.children > li:first-child::before { left: 50%; }
+.children > li:last-child::before { right: 50%; }
+.children > li:only-child::before { display: none; }
+.children > li > .event::before {
+  top: -12px;
+  left: calc(50% - 5px);
+  border: 5px solid transparent;
+  border-top: 8px solid var(--arrow);
+}
+
+@media (max-width: 640px) {
+  .shell { width: calc(100% - 28px); }
+  .flow { padding: 14px; border-radius: 16px; }
+  .event { max-width: none; padding: 15px; }
+  .children {
+    display: block;
+    margin-inline: 12px 0;
+    padding: 0;
+  }
+  .children > li { padding: 17px 0 0 18px; }
+  .children::before { display: none; }
+  .children > li::before,
+  .children > li:first-child::before,
+  .children > li:last-child::before,
+  .children > li:only-child::before {
+    display: block;
+    inset: 0 auto auto 0;
+    width: 2px;
+    height: 100%;
+    border: 0;
+    background: var(--arrow);
+  }
+  .children > li:last-child::before { height: 41px; }
+  .children > li::after { top: 39px; left: 0; width: 12px; height: 2px; }
+  .children > li > .event::before {
+    top: 14px;
+    left: -8px;
+    border: 5px solid transparent;
+    border-left: 8px solid var(--arrow);
+  }
+}
+</style>
 </head>
-<body><p><a href="./ctscan/">เปิดภาพ CT</a></p></body>
+<body>
+<header class="topbar">
+  <div class="shell">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">+</span> บันทึกสุขภาพของพ่อ</span>
+    <a href="#ct-files">เอกสารการตรวจ</a>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="intro">
+    <h1>บันทึกการตรวจของพ่อ</h1>
+    <p>รวมการตรวจ เอกสาร และเรื่องที่ต้องติดตาม</p>
+  </div>
+
+  <section aria-labelledby="flow-title">
+    <h2 id="flow-title">ลำดับเหตุการณ์</h2>
+    <div class="flow">
+      <ul class="events" role="list">
+        <li>
+          <article class="event" aria-labelledby="ct-title">
+            <div class="event-meta">
+              <span class="event-kind">การตรวจ</span>
+              <time datetime="2026-12-08">8 ธ.ค. 2026</time>
+            </div>
+            <h3 id="ct-title">CT ทรวงอกแบบฉีดสี</h3>
+            <p>ภาพถ่ายและรายงานผลเบื้องต้น</p>
+
+            <div class="attachments" id="ct-files" tabindex="-1">
+              <h4>เอกสารแนบ</h4>
+              <ul role="list">
+                <li><a href="./ctscan/">เปิดดูภาพ CT</a></li>
+                <li><a href="./report.html">อ่านรายงาน CT</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Nest new appointments or tasks here when they depend on this event. -->
+          <ul class="events children" role="list">
+            <li>
+              <article class="event event--followup" aria-labelledby="followup-title">
+                <div class="event-meta">
+                  <span class="event-kind">ขั้นตอนติดตาม</span>
+                  <span class="event-status">ยังไม่มีข้อมูลนัดหมาย</span>
+                </div>
+                <h3 id="followup-title">ยืนยันผลด้วยการตรวจชิ้นเนื้อ</h3>
+                <p>ขั้นตอนที่แนะนำในรายงาน CT</p>
+              </article>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
 </html>
