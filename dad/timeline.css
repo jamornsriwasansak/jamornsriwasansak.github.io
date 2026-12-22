@@ -39,10 +39,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .topbar a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 650; }
 
 main { padding-block: clamp(30px, 5vw, 68px); }
-h1, h3, h4, p { margin: 0; }
-.intro { margin-bottom: clamp(24px, 4vw, 44px); text-align: center; }
-h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing: -.045em; }
-.intro p { margin-top: 10px; color: var(--muted); }
+h3, h4, p { margin: 0; }
 
 .flow {
   --gap: 42px;
