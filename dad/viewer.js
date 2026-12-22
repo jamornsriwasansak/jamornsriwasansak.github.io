@@ -4,36 +4,26 @@ const scanRoot = new URL('./scans/', document.currentScript.src);
 
 const isThai = document.documentElement.lang === 'th';
 const captions = isThai ? {
-  softTissue: 'แนวนอน (เนื้อเยื่ออ่อน)',
-  lung: 'แนวนอน (ปอด)',
-  coronal: 'แนวหน้าตัด',
-  sagittal: 'แนวด้านข้าง',
   preparing: percentage => 'กำลังเตรียมภาพ CT… ' + percentage + '%',
   downloaded: (completed, total) => 'ดาวน์โหลดได้ ' + completed + ' จาก ' + total + ' ภาพ',
   firstSliceError: 'เปิดภาพแรกไม่สำเร็จ',
   sliceError: 'เปิดภาพนี้ไม่สำเร็จ ลองเลือกภาพอื่น',
-  slice: 'ภาพตัดขวาง CT',
   pause: 'หยุดเล่นภาพ',
   play: 'เล่นภาพต่อเนื่อง',
 } : {
-  softTissue: 'Axial (soft tissue)',
-  lung: 'Axial (lung)',
-  coronal: 'Coronal',
-  sagittal: 'Sagittal',
   preparing: percentage => 'Preparing CT images… ' + percentage + '%',
   downloaded: (completed, total) => 'Downloaded ' + completed + ' of ' + total + ' images',
   firstSliceError: 'Could not open the first slice',
   sliceError: 'Could not open this slice. Try another slice.',
-  slice: 'CT slice',
   pause: 'Pause playback',
   play: 'Play slices',
 };
 
 const series = [
-  { key: 'ax_body', label: captions.softTissue, count: 122 },
-  { key: 'ax_lung', label: captions.lung, count: 122 },
-  { key: 'cor', label: captions.coronal, count: 87 },
-  { key: 'sag', label: captions.sagittal, count: 120 },
+  { key: 'ax_body', label: 'Axial (soft tissue)', count: 122 },
+  { key: 'ax_lung', label: 'Axial (lung)', count: 122 },
+  { key: 'cor', label: 'Coronal', count: 87 },
+  { key: 'sag', label: 'Sagittal', count: 120 },
 ].map(stack => ({
   ...stack,
   index: Math.floor(stack.count / 2),
@@ -64,6 +54,7 @@ let gesture;
 for (const stack of series) {
   const button = document.createElement('button');
   button.textContent = stack.label;
+  button.lang = 'en';
   button.disabled = true;
   button.onclick = () => {
     active = stack;
@@ -155,7 +146,8 @@ function decodeSlice(stack, index) {
     return entry.promise;
   }
   const image = new Image();
-  image.alt = captions.slice;
+  image.alt = 'CT slice';
+  image.lang = 'en';
   image.draggable = false;
   image.decoding = 'async';
   const url = URL.createObjectURL(stack.slices[index]);
