@@ -12,13 +12,12 @@
   --muted: #425f6d;
   --accent: #235b72;
   --connector: #38738a;
-  --canvas: #d8eff5;
   --outline: #6d9ba9;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #f6fafb;
+  background: #fff;
   color: var(--ink);
   font: 16px/1.55 system-ui, sans-serif;
 }
@@ -58,10 +57,7 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
   --gap: 42px;
   max-width: 800px;
   margin-inline: auto;
-  padding: clamp(28px, 4.5vw, 62px);
-  border: 1px solid #bcdee9;
-  border-radius: 20px;
-  background: var(--canvas);
+  padding: 10px;
 }
 .events {
   display: grid;
@@ -177,7 +173,7 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
 .connector::before, .connector > span {
   position: absolute;
   left: 50%;
-  border: 2px solid var(--canvas);
+  border: 2px solid #fff;
   border-radius: 50%;
   background: var(--accent);
   transform: translate(-50%, -50%);
@@ -196,7 +192,6 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.625rem); line-height: 1.12; letter-spacing:
 @media (max-width: 480px) {
   .shell { width: calc(100% - 24px); }
   .brand { gap: 7px; font-size: .9rem; }
-  .flow { padding: 21px; border-radius: 16px; }
   .references .scan-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
