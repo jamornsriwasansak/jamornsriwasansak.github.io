@@ -3,10 +3,10 @@
 const scanRoot = new URL('./scans/', document.currentScript.src);
 
 const series = [
-  { key: 'ax_body', label: 'แกนนอน (เนื้อเยื่อ)', count: 122 },
-  { key: 'ax_lung', label: 'แกนนอน (ปอด)', count: 122 },
-  { key: 'cor', label: 'หน้า-หลัง (Coronal)', count: 87 },
-  { key: 'sag', label: 'ด้านข้าง (Sagittal)', count: 120 },
+  { key: 'ax_body', label: 'Axial (soft tissue)', count: 122 },
+  { key: 'ax_lung', label: 'Axial (lung)', count: 122 },
+  { key: 'cor', label: 'Coronal', count: 87 },
+  { key: 'sag', label: 'Sagittal', count: 120 },
 ].map(stack => ({
   ...stack,
   index: Math.floor(stack.count / 2),
@@ -67,7 +67,7 @@ async function preload() {
   progress.max = total;
   function updateProgress() {
     progress.value = completed;
-    downloadStatus.textContent = 'กำลังเตรียมภาพ CT… ' + Math.round(completed * 100 / total) + '%';
+    downloadStatus.textContent = 'Preparing CT images… ' + Math.round(completed * 100 / total) + '%';
   }
   updateProgress();
 
@@ -91,7 +91,7 @@ async function preload() {
   await Promise.all(Array.from({ length: 8 }, downloadSlices));
 
   if (completed !== total) {
-    downloadStatus.textContent = 'ดาวน์โหลดได้ ' + completed + ' จาก ' + total + ' ภาพ';
+    downloadStatus.textContent = 'Downloaded ' + completed + ' of ' + total + ' images';
     retry.hidden = false;
     return;
   }
@@ -100,7 +100,7 @@ async function preload() {
     paint(await decodeSlice(active, active.index), active, active.index);
   } catch (error) {
     active.slices[active.index] = undefined;
-    downloadStatus.textContent = 'เปิดภาพแรกไม่สำเร็จ';
+    downloadStatus.textContent = 'Could not open the first slice';
     retry.hidden = false;
     return;
   }
@@ -128,7 +128,7 @@ function decodeSlice(stack, index) {
     return entry.promise;
   }
   const image = new Image();
-  image.alt = 'ภาพตัดขวาง CT';
+  image.alt = 'CT slice';
   image.draggable = false;
   image.decoding = 'async';
   const url = URL.createObjectURL(stack.slices[index]);
@@ -194,7 +194,7 @@ async function render() {
         warmNearby(stack, index);
       } catch (error) {
         if (stack !== active || index !== active.index) continue;
-        alert.textContent = 'เปิดภาพนี้ไม่สำเร็จ ลองเลือกภาพอื่น';
+        alert.textContent = 'Could not open this slice. Try another slice.';
         setPlaying(false);
         console.warn('Scan decode failed', stack.key, index, error);
       }
@@ -223,7 +223,7 @@ function setPlaying(value) {
   playing = value;
   clearTimeout(playback);
   play.setAttribute('aria-pressed', String(value));
-  play.setAttribute('aria-label', value ? 'หยุดเล่นภาพ' : 'เล่นภาพต่อเนื่อง');
+  play.setAttribute('aria-label', value ? 'Pause playback' : 'Play slices');
   play.textContent = value ? '⏸' : '▶';
   if (value && !rendering) schedulePlayback();
 }

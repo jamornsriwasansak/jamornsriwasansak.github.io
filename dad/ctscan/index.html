@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CT Chest 8 ธ.ค. 2026</title>
+<title>Chest CT · 8 December 2026</title>
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #111; color: #ddd; font: 15px/1.5 system-ui, sans-serif; }
@@ -56,25 +56,25 @@ progress { width: min(65vw, 320px); accent-color: #6395ff; }
   header h1 { display: none; }
 }
 </style>
-<script defer src="../viewer.js?v=ctscan"></script>
+<script defer src="../viewer.js?v=ctscan-en"></script>
 </head>
 <body>
-<main class="viewer" aria-label="ภาพ CT">
-  <header><h1>CT Chest</h1><a class="report-link" href="../report.html">รายงาน CT</a></header>
-  <nav class="tabs" aria-label="ชุดภาพ"></nav>
-  <div class="frame" aria-label="ปัดขึ้นหรือลงเพื่อเปลี่ยนภาพ">
+<main class="viewer" aria-label="CT images">
+  <header><h1>CT Chest</h1><a class="report-link" href="../report.html">CT report</a></header>
+  <nav class="tabs" aria-label="Image series"></nav>
+  <div class="frame" aria-label="Swipe up or down to change slices">
     <div class="preload">
-      <span id="download-status" role="status">กำลังเตรียมภาพ CT…</span>
-      <progress aria-label="ดาวน์โหลดภาพ CT" value="0"></progress>
-      <button id="retry" hidden>ลองใหม่</button>
+      <span id="download-status" role="status">Preparing CT images…</span>
+      <progress aria-label="Download CT images" value="0"></progress>
+      <button id="retry" hidden>Retry</button>
     </div>
     <div class="alert" role="status"></div>
   </div>
   <div class="controls">
-    <button id="previous" aria-label="ภาพก่อนหน้า" disabled>‹</button>
-    <input id="slice" type="range" min="0" aria-label="เลือกภาพ" disabled>
-    <button id="next" aria-label="ภาพถัดไป" disabled>›</button>
-    <button id="play" aria-label="เล่นภาพต่อเนื่อง" aria-pressed="false" disabled>▶</button>
+    <button id="previous" aria-label="Previous slice" disabled>‹</button>
+    <input id="slice" type="range" min="0" aria-label="Choose a slice" disabled>
+    <button id="next" aria-label="Next slice" disabled>›</button>
+    <button id="play" aria-label="Play slices" aria-pressed="false" disabled>▶</button>
     <output class="counter" for="slice"></output>
   </div>
 </main>
